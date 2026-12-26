@@ -1,0 +1,93 @@
+# ╔══════════════════════════════════════════════════════════════╗
+# ║                BeachBoxItem - configuration                  ║
+# ╚══════════════════════════════════════════════════════════════╝
+# Supports Minecraft 1.21.6 - 26.x on Bukkit, Spigot, Paper, Purpur and Folia.
+# Colours: &a legacy codes, &#RRGGBB, <#RRGGBB> and <gradient:#from:#to>text</gradient> are supported.
+
+# Prints extra information about damage calculations to the console.
+debug: false
+
+# Player facing messages live in plugins/BeachBoxItem/language.yml
+
+lore:
+  # Description lines added with /bi lore are converted to small caps.
+  smallcaps-custom-lore: true
+  # Vanilla enchantments are shown in the generated lore, so the vanilla tooltip is hidden.
+  hide-vanilla-enchants: true
+  # Show the coloured section titles (Enchantments / Effects / Stats / Skills). Off by default.
+  headers: false
+  bullet: "▸"
+  indent: " "
+  header-icon: "✦"
+  default-color: "#C9D1D9"
+  name-color: "#E8E6F5"
+  level-color: "#FFD166"
+  positive-color: "#7CFC9A"
+  negative-color: "#FF6B6B"
+  muted-color: "#8B93A7"
+  # Order of the sections is fixed: enchantments > effects > stats > skills (one blank line between each).
+  sections:
+    enchantments:
+      enabled: true
+      title: "Enchantments"
+      from: "#C471F5"
+      to: "#FA71CD"
+    effects:
+      enabled: true
+      title: "Effects"
+      from: "#43E97B"
+      to: "#38F9D7"
+    stats:
+      enabled: true
+      title: "Stats"
+      from: "#F6D365"
+      to: "#FDA085"
+    skills:
+      enabled: true
+      title: "Skills"
+      from: "#4FACFE"
+      to: "#00F2FE"
+
+rename:
+  # Convert /bi rename names to small caps.
+  smallcaps: false
+
+skills:
+  enabled: true
+  # Can skills damage other players? (PvP protection plugins still apply.)
+  affect-players: true
+  max-level: 100
+  # Ten Rings: extra animations played by items that carry the skill (they are visual only).
+  ten-rings:
+    swing-animation: true   # every left-click swing, hit or miss
+    hit-animation: true     # every melee hit
+  # Chaos Magic lifts the blocks around the caster. The real blocks are NEVER changed: the flying blocks are display
+  # copies and the originals are only hidden on the clients while the skill runs (the ground under the caster's feet
+  # and any column with a creature on it is never hidden). Set hide-ground to false to leave the ground visible.
+  chaos-magic:
+    hide-ground: true
+    max-blocks: 44
+    radius: 7.0
+  # Optional per skill overrides, e.g.:
+  # settings:
+  #   fireball:
+  #     cooldown: 4
+  #     mana: 10
+  settings: {}
+
+mana:
+  enabled: true
+  base-max: 100
+  # Mana regenerated per second (item stat MANA_REGENERATION is added on top).
+  base-regen: 2.0
+  show-actionbar: true
+
+combat:
+  # Critical hits deal this percentage of damage (CRITICAL_STRIKE_POWER is added on top).
+  base-crit-power: 150
+  # Percentage of damage absorbed by a successful block (BLOCK_POWER is added on top).
+  block-base-power: 25
+  block-cooldown: 3
+  dodge-cooldown: 5
+  parry-cooldown: 6
+  max-damage-reduction: 90

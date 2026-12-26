@@ -1,0 +1,45 @@
+name: BeachBoxItem
+version: '${project.version}'
+main: com.beachbox.item.BeachBoxItem
+api-version: '1.21'
+folia-supported: true
+authors: [BeachBox]
+website: https://beachbox.example
+description: Custom item stats, enchantments, effects, actions and animated skills.
+
+commands:
+  bi:
+    description: BeachBoxItem main command
+    usage: /<command> help
+    aliases: [beachboxitem, bbi]
+  mana:
+    description: Manage the maximum mana of players
+    usage: /<command> add <player> <amount>
+  manarepair:
+    description: Refill your mana
+    usage: /<command> [player]
+    aliases: [mrepair]
+
+permissions:
+  beachboxitem.admin:
+    description: Allows editing items, opening the menu and managing mana
+    default: op
+    children:
+      beachboxitem.mana: true
+      beachboxitem.manarepair: true
+      beachboxitem.manarepair.others: true
+  beachboxitem.mana:
+    description: Allows /mana add, /mana set and /mana info
+    default: op
+  beachboxitem.manarepair:
+    description: Allows /manarepair
+    default: op
+  beachboxitem.manarepair.others:
+    description: Allows /manarepair <player>
+    default: op
+  beachboxitem.skill.use:
+    description: Allows casting item skills
+    default: true
+  beachboxitem.action.use:
+    description: Allows triggering item actions
+    default: true
